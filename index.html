@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Playzo Admin - Login</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-login-body">
+
+  <div class="admin-login-card">
+    <div class="admin-login-logo">🔐</div>
+    <h1>Playzo Admin</h1>
+    <p class="admin-login-sub">Authorized personnel only</p>
+
+    <form id="adminLoginForm">
+      <label>Email</label>
+      <input type="email" id="adminEmail" placeholder="admin@email.com" required autocomplete="username">
+
+      <label>Password</label>
+      <input type="password" id="adminPassword" placeholder="Password" required autocomplete="current-password">
+
+      <p class="admin-error" id="adminLoginError"></p>
+      <button type="submit" class="admin-btn-primary">Login</button>
+    </form>
+  </div>
+
+  <script src="js/admin-auth.js"></script>
+  <script>
+    if (getAdminSession()) {
+      window.location.href = "panel.html";
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const err = document.getElementById("adminLoginError");
+
+      const result = adminLogin(email, password);
+      if (result.ok) {
+        window.location.href = "panel.html";
+      } else {
+        err.textContent = result.msg;
+      }
+    });
+  </script>
+</body>
+</html>
